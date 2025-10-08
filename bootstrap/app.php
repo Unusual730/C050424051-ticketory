@@ -12,6 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         //
+        $middleware->alias([
+            'role' => \SpaƟe\Permission\Middleware\RoleMiddleware::class,
+            'permission' => \SpaƟe\Permission\Middleware\PermissionMiddleware::class,
+            'role_or_permission' => \SpaƟe\Permission\Middleware\RoleOrPermissionMiddleware::class,  
+        ]);  
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
